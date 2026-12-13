@@ -27,44 +27,45 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NSTP Pulse · Startup Operations Portal (${version})</title>
+  <title>NSTP Pulse — Startup Operations Portal (${version})</title>
   <style>
+    /* Hallmark: Apple / Material-3 minimalism — zero card-in-card nesting, sentence-case labels, hairline dividers */
     :root {
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", Roboto, sans-serif;
+      --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+
       --canvas: #F3F5F9;
       --surface: #FFFFFF;
       --surface-subtle: #F8FAFC;
-      --surface-hover: #F1F5F9;
       --ink: #14161F;
       --ink-secondary: #4B5563;
       --ink-muted: #6B7280;
       --accent: #4F46E5;
       --accent-hover: #4338CA;
       --accent-soft: #EEF2FF;
-      --accent-border: #C7D2FE;
       --emerald: #15803D;
       --emerald-soft: #DCFCE7;
-      --emerald-border: #BBF7D0;
       --amber: #B45309;
       --amber-soft: #FEF3C7;
-      --amber-border: #FDE68A;
       --rose: #B91C1C;
       --rose-soft: #FEE2E2;
-      --rose-border: #FECACA;
-      --border: #E5E7EB;
-      --border-strong: #D1D5DB;
-      --radius-lg: 18px;
+      --rule: #E5E7EB;
+      --rule-strong: #D1D5DB;
+
+      --radius-lg: 20px;
       --radius-md: 12px;
-      --radius-sm: 10px;
       --radius-pill: 9999px;
-      --shadow-card: 0 1px 2px rgba(20, 22, 31, 0.04), 0 6px 20px rgba(20, 22, 31, 0.04);
+      --shadow-card: 0 1px 2px rgba(20, 22, 31, 0.03), 0 8px 24px rgba(20, 22, 31, 0.04);
       --ease: cubic-bezier(0.2, 0, 0, 1);
     }
 
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
 
-    body {
+    html, body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
+      padding: 0;
+      overflow-x: clip;
+      font-family: var(--font-sans);
       background: var(--canvas);
       color: var(--ink);
       line-height: 1.5;
@@ -76,19 +77,20 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       outline-offset: 2px;
     }
 
+    /* Top navigation */
     .topbar {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: saturate(180%) blur(18px);
+      border-bottom: 1px solid var(--rule);
     }
 
     .topbar-inner {
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 12px 20px;
+      padding: 13px 24px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -102,30 +104,25 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       gap: 10px;
     }
 
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       background: var(--accent);
-      color: #FFFFFF;
+      color: var(--surface);
       display: grid;
       place-items: center;
+      font-family: var(--font-display);
       font-weight: 700;
-      font-size: 13.5px;
+      font-size: 13px;
       letter-spacing: -0.02em;
     }
 
     .brand-title {
+      font-family: var(--font-display);
       font-size: 16px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin: 0;
-      line-height: 1.2;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--ink-muted);
       margin: 0;
     }
 
@@ -140,67 +137,59 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 11px;
+      padding: 5px 12px;
       border-radius: var(--radius-pill);
-      font-size: 12px;
-      font-weight: 600;
-      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 500;
+      border: 1px solid var(--rule);
       background: var(--surface);
-      color: var(--ink);
+      color: var(--ink-secondary);
       white-space: nowrap;
-      line-height: 1.3;
     }
 
-    .pill-indigo {
-      background: var(--accent-soft);
-      border-color: var(--accent-border);
-      color: var(--accent);
-    }
-
-    .pill-emerald {
-      background: var(--emerald-soft);
-      border-color: var(--emerald-border);
-      color: var(--emerald);
-    }
-
-    .pill-rose {
-      background: var(--rose-soft);
-      border-color: var(--rose-border);
-      color: var(--rose);
-    }
+    .pill strong { color: var(--ink); font-weight: 600; }
 
     .pill-dark {
       background: var(--ink);
       border-color: var(--ink);
-      color: #FFFFFF;
+      color: var(--surface);
+      font-weight: 600;
+    }
+
+    .pill-emerald {
+      background: var(--emerald-soft);
+      border-color: transparent;
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .pill-rose {
+      background: var(--rose-soft);
+      border-color: transparent;
+      color: var(--rose);
+      font-weight: 600;
     }
 
     .pill-btn {
       cursor: pointer;
+      color: var(--ink);
+      font-weight: 600;
       transition: background 140ms var(--ease), border-color 140ms var(--ease);
     }
 
     .pill-btn:hover {
       background: var(--surface-subtle);
-      border-color: var(--border-strong);
+      border-color: var(--rule-strong);
     }
 
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      display: inline-block;
-      flex-shrink: 0;
-    }
-
+    /* Offline alert strip */
     .offline-banner {
       display: none;
       background: var(--rose-soft);
-      border-bottom: 1px solid var(--rose-border);
+      border-bottom: 1px solid var(--rule);
       color: var(--rose);
-      padding: 10px 20px;
-      font-size: 13px;
+      padding: 10px 24px;
+      font-size: 13.5px;
       font-weight: 600;
       text-align: center;
     }
@@ -213,10 +202,11 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       flex-wrap: wrap;
     }
 
+    /* Main container */
     .container {
-      max-width: 1180px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 24px 20px 44px;
+      padding: 32px 24px 56px;
     }
 
     .hero {
@@ -225,71 +215,80 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       align-items: flex-end;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 20px;
+      margin-bottom: 28px;
     }
 
     .hero h1 {
-      margin: 0 0 4px;
-      font-size: clamp(22px, 2.8vw, 27px);
+      font-family: var(--font-display);
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3vw, 30px);
       font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+      overflow-wrap: break-word;
+      min-width: 0;
     }
 
     .hero p {
       margin: 0;
       color: var(--ink-secondary);
-      font-size: 14px;
-      max-width: 640px;
+      font-size: 14.5px;
+      max-width: 580px;
     }
 
-    .kpi-strip {
+    /* Calm summary bar (single flat strip with hairline dividers) */
+    .summary-strip {
+      background: var(--surface);
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
+      overflow: hidden;
     }
 
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+    .summary-cell {
+      padding: 18px 22px;
+      border-right: 1px solid var(--rule);
     }
 
-    .kpi-label {
-      font-size: 11.5px;
-      font-weight: 600;
+    .summary-cell:last-child { border-right: none; }
+
+    .summary-label {
+      font-size: 12.5px;
       color: var(--ink-muted);
       margin-bottom: 4px;
     }
 
-    .kpi-value {
-      font-size: 18px;
+    .summary-value {
+      font-family: var(--font-display);
+      font-size: 19px;
       font-weight: 700;
       letter-spacing: -0.02em;
       font-variant-numeric: tabular-nums;
       color: var(--ink);
     }
 
+    /* Main 2-column layout */
     .grid {
       display: grid;
       grid-template-columns: minmax(0, 1.38fr) minmax(0, 1fr);
-      gap: 18px;
+      gap: 22px;
       align-items: start;
     }
 
     .stack {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 22px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--rule);
       border-radius: var(--radius-lg);
-      padding: 20px 22px;
+      padding: 24px 26px;
       box-shadow: var(--shadow-card);
     }
 
@@ -298,20 +297,21 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      margin-bottom: 18px;
     }
 
     .card-title {
+      font-family: var(--font-display);
       margin: 0;
-      font-size: 15.5px;
+      font-size: 16.5px;
       font-weight: 700;
-      letter-spacing: -0.015em;
+      letter-spacing: -0.02em;
     }
 
     .card-subtitle {
-      margin: 2px 0 0;
-      font-size: 12.5px;
+      margin: 3px 0 0;
+      font-size: 13px;
       color: var(--ink-muted);
     }
 
@@ -319,70 +319,58 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      padding: 9px 15px;
-      border-radius: var(--radius-sm);
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
       border: 1px solid transparent;
+      font-family: var(--font-sans);
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
       transition: background 140ms var(--ease), border-color 140ms var(--ease), opacity 140ms var(--ease);
     }
 
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 
     .btn-primary {
       background: var(--accent);
-      color: #FFFFFF;
+      color: var(--surface);
     }
 
     .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
 
     .btn-secondary {
-      background: var(--surface-subtle);
+      background: var(--surface);
       color: var(--ink);
-      border-color: var(--border);
+      border-color: var(--rule-strong);
     }
 
     .btn-secondary:hover:not(:disabled) {
-      background: var(--surface-hover);
-      border-color: var(--border-strong);
+      background: var(--surface-subtle);
+      border-color: var(--ink-muted);
     }
 
-    .table-wrap {
-      overflow-x: auto;
-      margin: 0 -4px;
-    }
+    /* Clean hairlined table */
+    .table-wrap { overflow-x: auto; margin: 0 -4px; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13.5px;
+      font-size: 14px;
     }
 
     th {
       text-align: left;
-      font-size: 11px;
+      font-size: 12.5px;
       font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
       color: var(--ink-muted);
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
+      padding: 8px 10px 10px;
+      border-bottom: 1px solid var(--rule);
     }
 
     td {
-      padding: 12px 10px;
-      border-bottom: 1px solid #F1F5F9;
+      padding: 14px 10px;
+      border-bottom: 1px solid var(--rule);
       vertical-align: middle;
-    }
-
-    tbody tr {
-      transition: background 120ms var(--ease);
-    }
-
-    tbody tr:hover {
-      background: var(--surface-subtle);
     }
 
     tr:last-child td { border-bottom: none; }
@@ -390,7 +378,6 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
     .invoice-id {
       font-weight: 600;
       font-variant-numeric: tabular-nums;
-      color: var(--ink);
       display: block;
     }
 
@@ -401,7 +388,7 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
     }
 
     .client-meta {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--ink-muted);
     }
 
@@ -412,12 +399,10 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
     }
 
     .status-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      display: inline-block;
       padding: 3px 10px;
       border-radius: var(--radius-pill);
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 600;
       white-space: nowrap;
     }
@@ -426,95 +411,73 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
     .status-pending { background: var(--amber-soft); color: var(--amber); }
     .status-review { background: var(--accent-soft); color: var(--accent); }
 
-    .diag-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 10px;
+    /* Flat key-value list (zero card-in-card nesting) */
+    .kv-list {
+      border-top: 1px solid var(--rule);
+      margin-bottom: 18px;
     }
 
-    .diag-item {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-    }
-
-    .diag-label {
-      font-size: 11px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--ink-muted);
-      margin-bottom: 3px;
-    }
-
-    .diag-value {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: var(--ink);
-      word-break: break-word;
-    }
-
-    .metric-box {
-      background: var(--surface-subtle);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
-      margin-top: 14px;
-    }
-
-    .ping-rows {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-
-    .ping-chip {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px;
-      text-align: center;
-    }
-
-    .ping-chip span {
-      display: block;
-      font-size: 11px;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-
-    .ping-chip strong {
-      display: block;
-      margin-top: 2px;
-      font-size: 15px;
-      font-variant-numeric: tabular-nums;
-      color: var(--ink);
-    }
-
-    .median-row {
+    .kv-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 10px;
-      border-top: 1px solid var(--border);
+      padding: 11px 0;
+      border-bottom: 1px solid var(--rule);
+      font-size: 13.5px;
     }
 
-    .median-value {
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--accent);
+    .kv-key { color: var(--ink-muted); }
+
+    .kv-val {
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
       font-variant-numeric: tabular-nums;
     }
 
-    .upload-stats {
+    /* Flat 3-column stat strip inside card (no nested boxes) */
+    .stat-row {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 12px;
+      border-top: 1px solid var(--rule);
+      padding-top: 16px;
+      margin-top: 16px;
+      gap: 12px;
+    }
+
+    .stat-item span {
+      display: block;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 16px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .median-block {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .median-value {
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
     }
 
     .actions-row {
@@ -522,14 +485,13 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-top: 14px;
     }
 
     .footer {
-      max-width: 1180px;
-      margin: 4px auto 28px;
-      padding: 0 20px;
-      font-size: 12px;
+      max-width: 1140px;
+      margin: 0 auto 36px;
+      padding: 0 24px;
+      font-size: 12.5px;
       color: var(--ink-muted);
       display: flex;
       flex-wrap: wrap;
@@ -537,18 +499,18 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       gap: 8px;
     }
 
-    @media (max-width: 960px) {
-      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-width: 920px) {
+      .summary-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .summary-cell { border-bottom: 1px solid var(--rule); }
       .grid { grid-template-columns: 1fr; }
     }
 
     @media (max-width: 540px) {
       .topbar-inner { padding: 12px 16px; }
-      .container { padding: 18px 16px 36px; }
-      .kpi-strip,
-      .diag-grid,
-      .ping-rows,
-      .upload-stats { grid-template-columns: 1fr; }
+      .container { padding: 20px 16px 40px; }
+      .card { padding: 20px; }
+      .summary-strip { grid-template-columns: 1fr; }
+      .summary-cell { border-right: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -560,12 +522,8 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <div class="brand-icon" aria-hidden="true">NP</div>
-        <div>
-          <p class="brand-title">NSTP Pulse</p>
-          <p class="brand-sub">Hatch 8 Startup Portal · Team Five Nines</p>
-        </div>
-        <span class="pill pill-indigo">99.999% Target</span>
+        <div class="brand-mark" aria-hidden="true">NP</div>
+        <p class="brand-title">NSTP Pulse</p>
       </div>
 
       <div class="pill-group">
@@ -577,15 +535,14 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
           id="demo-role-btn"
           title="Switch between Demo Member and Demo Admin view (no real login)"
         >
-          <span class="dot" style="color: var(--emerald);"></span>
-          <span id="demo-role-label">Demo Mode · Startup Member</span>
+          <span id="demo-role-label">Demo Mode (Startup Member)</span>
         </button>
       </div>
     </div>
   </header>
 
   <div class="offline-banner" id="offline-banner" role="alert">
-    <span>Connection lost. Your portal stays visible and will refresh automatically once back online.</span>
+    <span>Connection paused. Your workspace stays readable and refreshes once reconnected.</span>
     <button type="button" class="btn btn-secondary" id="retry-connection-btn" style="padding: 5px 12px; font-size: 12px;">
       Reconnect
     </button>
@@ -596,43 +553,40 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       <div>
         <h1>NSTP Islamabad Operations Portal</h1>
         <p>
-          A lightweight workspace for an NSTP Hatch 8 startup to review client invoices, test file upload speed,
-          and compare live hosting response times across cloud providers.
+          Sample startup workspace for client billing, upload speed checks, and live cloud response times.
         </p>
       </div>
       <span class="pill pill-emerald" id="network-pill">
-        <span class="dot"></span>
-        <span id="network-pill-text">Online · Connected</span>
+        <span id="network-pill-text">Online</span>
       </span>
     </section>
 
-    <section class="kpi-strip" aria-label="Portal Summary">
-      <div class="kpi-card">
-        <div class="kpi-label">Active Client Invoices</div>
-        <div class="kpi-value" id="kpi-count">4</div>
+    <section class="summary-strip" aria-label="Portal summary">
+      <div class="summary-cell">
+        <div class="summary-label">Active invoices</div>
+        <div class="summary-value" id="kpi-count">4</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Total Billed (Sample)</div>
-        <div class="kpi-value" id="kpi-total">PKR 682,500</div>
+      <div class="summary-cell">
+        <div class="summary-label">Sample billed total</div>
+        <div class="summary-value" id="kpi-total">PKR 682,500</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Latest Median Speed</div>
-        <div class="kpi-value" id="kpi-speed">— ms</div>
+      <div class="summary-cell">
+        <div class="summary-label">Median response time</div>
+        <div class="summary-value" id="kpi-speed">— ms</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Active Cloud Host</div>
-        <div class="kpi-value" style="font-size: 15px;" id="kpi-host">${platform}</div>
+      <div class="summary-cell">
+        <div class="summary-label">Active host</div>
+        <div class="summary-value" style="font-size: 16px;" id="kpi-host">${platform}</div>
       </div>
     </section>
 
     <div class="grid">
       <div class="stack">
-        <!-- Client Invoices -->
         <section class="card" aria-labelledby="records-heading">
           <div class="card-header">
             <div>
               <h2 class="card-title" id="records-heading">Recent Startup Records</h2>
-              <p class="card-subtitle">Fictional NSTP Islamabad sample invoices · Zero real customer data</p>
+              <p class="card-subtitle">Fictional NSTP Hatch 8 invoices with zero personal data</p>
             </div>
             <button type="button" class="btn btn-secondary" id="refresh-records-btn">Refresh</button>
           </div>
@@ -642,7 +596,7 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
               <thead>
                 <tr>
                   <th>Invoice</th>
-                  <th>Startup Client</th>
+                  <th>Startup client</th>
                   <th>Amount</th>
                   <th>Status</th>
                 </tr>
@@ -658,101 +612,97 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
           </div>
         </section>
 
-        <!-- File Upload Speed Check -->
         <section class="card" aria-labelledby="upload-heading">
           <div class="card-header">
             <div>
               <h2 class="card-title" id="upload-heading">File Upload Speed Check</h2>
-              <p class="card-subtitle">Sends a 10 KB sample document to measure upload responsiveness (nothing is stored)</p>
+              <p class="card-subtitle">Sends a 10 KB sample file to measure upload time without storing anything</p>
             </div>
             <button type="button" class="btn btn-primary" id="upload-test-btn">Run 10 KB Upload Check</button>
           </div>
 
-          <div class="upload-stats">
-            <div class="ping-chip">
-              <span>Sample Size</span>
+          <div class="stat-row">
+            <div class="stat-item">
+              <span>Sample size</span>
               <strong id="upload-size">10.00 KB</strong>
             </div>
-            <div class="ping-chip">
-              <span>Upload Time</span>
+            <div class="stat-item">
+              <span>Upload time</span>
               <strong id="upload-rtt">—</strong>
             </div>
-            <div class="ping-chip">
-              <span>Check Result</span>
+            <div class="stat-item">
+              <span>Result</span>
               <strong id="upload-status">Ready</strong>
             </div>
           </div>
         </section>
       </div>
 
-      <!-- Hosting & Connection Speed -->
       <aside class="card" aria-labelledby="benchmark-heading">
         <div class="card-header">
           <div>
             <h2 class="card-title" id="benchmark-heading">Live Cloud &amp; Speed Check</h2>
-            <p class="card-subtitle">Verify active host, release version, and response time from your location</p>
+            <p class="card-subtitle">Active host details and 3-ping speed test</p>
           </div>
         </div>
 
-        <div class="diag-grid">
-          <div class="diag-item">
-            <div class="diag-label">Hosted On</div>
-            <div class="diag-value" id="diag-platform">${platform}</div>
+        <div class="kv-list">
+          <div class="kv-row">
+            <span class="kv-key">Hosted on</span>
+            <span class="kv-val" id="diag-platform">${platform}</span>
           </div>
-          <div class="diag-item">
-            <div class="diag-label">Release</div>
-            <div class="diag-value" id="diag-version">${version}</div>
+          <div class="kv-row">
+            <span class="kv-key">Release</span>
+            <span class="kv-val" id="diag-version">${version}</span>
           </div>
-          <div class="diag-item">
-            <div class="diag-label">Engine</div>
-            <div class="diag-value" id="diag-runtime">${runtime}</div>
+          <div class="kv-row">
+            <span class="kv-key">Engine</span>
+            <span class="kv-val" id="diag-runtime">${runtime}</span>
           </div>
-          <div class="diag-item">
-            <div class="diag-label">Server Region</div>
-            <div class="diag-value" id="diag-region">${region}</div>
+          <div class="kv-row">
+            <span class="kv-key">Server region</span>
+            <span class="kv-val" id="diag-region">${region}</span>
           </div>
-        </div>
-
-        <div class="diag-item">
-          <div class="diag-label">Server Time (UTC)</div>
-          <div class="diag-value" id="diag-timestamp" style="font-variant-numeric: tabular-nums;">${timestamp}</div>
+          <div class="kv-row">
+            <span class="kv-key">Server time (UTC)</span>
+            <span class="kv-val" id="diag-timestamp">${timestamp}</span>
+          </div>
         </div>
 
         <div class="actions-row">
           <button type="button" class="btn btn-primary" id="ping-test-btn">Run 3× Ping Test</button>
-          <button type="button" class="btn btn-secondary" id="simulate-offline-btn">Preview Offline Mode</button>
+          <button type="button" class="btn btn-secondary" id="simulate-offline-btn">Preview Offline</button>
         </div>
 
-        <div class="metric-box">
-          <div class="ping-rows">
-            <div class="ping-chip">
-              <span>Ping 1</span>
-              <strong id="ping-1">—</strong>
-            </div>
-            <div class="ping-chip">
-              <span>Ping 2</span>
-              <strong id="ping-2">—</strong>
-            </div>
-            <div class="ping-chip">
-              <span>Ping 3</span>
-              <strong id="ping-3">—</strong>
-            </div>
+        <div class="stat-row">
+          <div class="stat-item">
+            <span>Ping 1</span>
+            <strong id="ping-1">—</strong>
           </div>
-          <div class="median-row">
-            <div>
-              <div style="font-size: 12.5px; font-weight: 600; color: var(--ink-secondary);">Median Response Time</div>
-              <div style="font-size: 11.5px; color: var(--ink-muted);" id="ping-note">Click "Run 3× Ping Test" to measure</div>
-            </div>
-            <div class="median-value" id="ping-median">— ms</div>
+          <div class="stat-item">
+            <span>Ping 2</span>
+            <strong id="ping-2">—</strong>
           </div>
+          <div class="stat-item">
+            <span>Ping 3</span>
+            <strong id="ping-3">—</strong>
+          </div>
+        </div>
+
+        <div class="median-block">
+          <div>
+            <div style="font-size: 13px; font-weight: 600; color: var(--ink-secondary);">Median response time</div>
+            <div style="font-size: 12px; color: var(--ink-muted);" id="ping-note">Run the 3× test to measure</div>
+          </div>
+          <div class="median-value" id="ping-median">— ms</div>
         </div>
       </aside>
     </div>
   </main>
 
   <footer class="footer">
-    <span>Team Five Nines · CS117 Applications of ICT · NUST SEECS (Fall 2026)</span>
-    <span>Demo Mode · Fictional NSTP sample data only · No real accounts or personal data</span>
+    <span>Team Five Nines (CS117, NUST SEECS, Fall 2026)</span>
+    <span>Demo Mode with fictional NSTP sample data only</span>
   </footer>
 
   <script>
@@ -777,12 +727,12 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
         if (isOnline) {
           offlineBanner.classList.remove('visible');
           networkPill.className = 'pill pill-emerald';
-          networkPillText.textContent = 'Online · Connected';
-          simOfflineBtn.textContent = 'Preview Offline Mode';
+          networkPillText.textContent = 'Online';
+          simOfflineBtn.textContent = 'Preview Offline';
         } else {
           offlineBanner.classList.add('visible');
           networkPill.className = 'pill pill-rose';
-          networkPillText.textContent = simulatedOffline ? 'Offline · Preview' : 'Offline · No Connection';
+          networkPillText.textContent = simulatedOffline ? 'Offline preview' : 'Offline';
           simOfflineBtn.textContent = 'Back Online';
         }
       }
@@ -810,13 +760,13 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
             total += Number(rec.amountPkr || 0);
             const tr = document.createElement('tr');
             const roleTag = rec.visibility === 'admin' && currentRole === 'admin'
-              ? ' · <span style="color: var(--accent); font-weight: 600;">Admin View</span>'
+              ? ' (Admin view)'
               : '';
             tr.innerHTML =
               '<td><span class="invoice-id">' + rec.id + '</span><span class="client-meta">' + rec.updatedAt + '</span></td>' +
-              '<td><span class="client-name">' + rec.client + '</span><span class="client-meta">' + rec.project + ' · ' + rec.location + roleTag + '</span></td>' +
+              '<td><span class="client-name">' + rec.client + '</span><span class="client-meta">' + rec.project + ' — ' + rec.location + roleTag + '</span></td>' +
               '<td class="amount">' + formatPkr(rec.amountPkr) + '</td>' +
-              '<td><span class="' + statusClass(rec.status) + '"><span class="dot"></span>' + rec.status + '</span></td>';
+              '<td><span class="' + statusClass(rec.status) + '">' + rec.status + '</span></td>';
             recordsBody.appendChild(tr);
           });
           document.getElementById('kpi-count').textContent = String(data.records.length);
@@ -851,7 +801,7 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
           document.getElementById('ping-median').textContent = median.toFixed(1) + ' ms';
           document.getElementById('kpi-speed').textContent = median.toFixed(1) + ' ms';
           document.getElementById('ping-note').textContent =
-            'Measured 3 pings at ' + new Date().toLocaleTimeString();
+            'Measured at ' + new Date().toLocaleTimeString();
         } catch (err) {
           document.getElementById('ping-note').textContent = 'Speed check failed — check connection.';
         } finally {
@@ -886,7 +836,7 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
 
           document.getElementById('upload-size').textContent = Number(data.kilobytes).toFixed(2) + ' KB';
           document.getElementById('upload-rtt').textContent = elapsed.toFixed(1) + ' ms';
-          document.getElementById('upload-status').textContent = 'Verified ✓';
+          document.getElementById('upload-status').textContent = 'Verified';
         } catch (err) {
           document.getElementById('upload-status').textContent = 'Failed';
           document.getElementById('upload-rtt').textContent = 'Error';
@@ -899,7 +849,7 @@ export function renderPortalHtml(ctx: PortalRenderContext): string {
       roleBtn.addEventListener('click', function () {
         currentRole = currentRole === 'member' ? 'admin' : 'member';
         roleLabel.textContent =
-          currentRole === 'member' ? 'Demo Mode · Startup Member' : 'Demo Mode · Startup Admin';
+          currentRole === 'member' ? 'Demo Mode (Startup Member)' : 'Demo Mode (Startup Admin)';
         loadRecords();
       });
 
