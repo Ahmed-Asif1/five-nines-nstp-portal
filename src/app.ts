@@ -1,5 +1,5 @@
 import { Hono } from 'hono';
-import { renderPortalHtml } from './ui.ts';
+import { renderPortalHtml } from './ui.js';
 
 export interface AppConfig {
   platform?: string;

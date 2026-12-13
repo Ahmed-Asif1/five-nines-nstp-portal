@@ -1,5 +1,5 @@
 import { serve } from '@hono/node-server';
-import { createApp } from '../src/app.ts';
+import { createApp } from '../src/app.js';
 
 function detectPlatform(): string {
   if (process.env.PLATFORM_NAME) return process.env.PLATFORM_NAME;

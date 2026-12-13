@@ -1,5 +1,5 @@
 import { handle } from 'hono/vercel';
-import { createApp } from '../src/app.ts';
+import { createApp } from '../src/app.js';
 
 const app = createApp({
   platform: process.env.PLATFORM_NAME || 'Vercel Serverless',

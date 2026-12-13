@@ -1,4 +1,4 @@
-import { createApp } from '../../src/app.ts';
+import { createApp } from '../../src/app.js';
 
 declare const Deno:
   | { env?: { get(key: string): string | undefined } }
