@@ -29,7 +29,9 @@ Full logs and methodology are tracked in [benchmark-results.md](./benchmark-resu
 | **Local Node.js** | — | `5.1 ms` | `14.8 ms` | — |
 | **Cloudflare Workers** | `12.0 s` | **`66.0 ms`** *(80.4 ms browser)* | **`59.1 ms`** | **`6.8 s`** (Verified) |
 | **Vercel Serverless** | `13.2 s` | **`630.0 ms`** *(475.4 ms browser)* | **`549.5 ms`** | **`6.3 s`** (Verified) |
+| **Netlify Serverless** | `15.7 s` *(build)* | **`522.9 ms`** | **`359.1 ms`** | UI 1-click |
 | **Railway (Docker)** | `3.5 s` *(upload)* | **`644.2 ms`** *(1257.3 ms browser)* | **`388.8 ms`** | UI 1-click |
+| **LocalStack (\$0 AWS S3)** | — | `10240 B` verified | **`1136 ms`** *(10 KB S3)* | — |
 | **SQLite (Local DB Lab)** | — | `0.21 ms` *(indexed lookup)* | `6.96 ms` *(100 inserts)* | — |
 
 > **Key takeaway for an Islamabad startup:** Cloudflare Workers delivered **~10× lower latency** than US-East serverless/container hosts because requests terminate at a regional edge PoP instead of crossing to North America.

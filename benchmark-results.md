@@ -16,7 +16,7 @@
 | **Cloudflare Workers** | Free (\$0) | 1 (`wrangler deploy`) | 12.0 | 266.5 | 66.0 | 53.3 | **66.0** *(80.4 browser)* | **59.1** *(50.1 browser)* | https://five-nines-nstp-portal.ahmed007asif.workers.dev (`Photos/04-cloudflare-live-benchmark.png`) | Fastest from Islamabad (Edge PoP near PK); 22.98 KiB gzipped; 100k req/day free |
 | **Vercel Serverless** | Hobby (\$0) | 1 (`vercel --prod`) | 13.2 | 1112.3 | 607.7 | 630.0 | **630.0** *(475.4 browser)* | **549.5** *(728.7 browser)* | https://five-nines-nstp-portal.vercel.app (`Photos/01-vercel-live-benchmark.png`) | Runs in `iad1` (US East) on Hobby tier; ESM `.js` import specifiers required; non-commercial Hobby tier |
 | **Railway (Docker)** | Trial (\$5 credit) | 2 (`railway init` + `up`) | 3.5 *(upload)* | 954.9 | 644.2 | 396.3 | **644.2** *(1257.3 browser)* | **388.8** *(950.2 browser)* | https://five-nines-nstp-portal-production.up.railway.app (`Photos/02-railway-live-benchmark.png`) | Auto-detected `Dockerfile`; watch \$5 trial credit meter |
-| **Netlify Edge** | Free (\$0) | 2 (`netlify.toml` + `deploy`) | 19.6 *(11.3 build)* | _See Manual Guide_ | _See Manual Guide_ | _See Manual Guide_ | _TBD (unlock public)_ | _TBD_ | https://five-nines-nstp-portal.netlify.app | Deno Edge Functions needed `tsc` ESM build + import map; new sites default to `owner-private` (401 until toggled Public in Dashboard) |
+| **Netlify Serverless** | Free (\$0) | 2 (`netlify.toml` + `deploy`) | 29.0 *(15.7 build)* | 1180.1 | 522.9 | 364.5 | **522.9** | **359.1** | https://five-nines-nstp-portal.netlify.app (`Photos/05-netlify-live-benchmark.png`) | Runs in `us-east-2`; new sites default to `owner-private` (401 until toggled Public in Dashboard); Functions v2 (`esbuild`) worked cleanly |
 | **Microsoft Azure** | \$100 Student Credit | 6+ | _In Progress / See Notes_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | _TBD_ | `rg-fivenines-nstp` (`uaenorth`) | Required manual `Microsoft.ContainerRegistry` provider registration; Azure for Students blocks remote ACR Tasks (`TasksOperationsNotAllowed`), requiring local Docker build + ACR push |
 
 ---
@@ -38,10 +38,10 @@ Run `lstk start` (after `lstk login` if using LocalStack Pro image, or `docker r
 
 | Check | Result | Time (ms) | Notes |
 | --- | --- | ---: | --- |
-| LocalStack Health (`localhost:4566`) | _Pending `lstk login`_ | — | Local `localstack-pro` image requires `lstk login` / `LOCALSTACK_AUTH_TOKEN` |
-| Create S3 Bucket (`five-nines-nstp-uploads`) | _TBD_ | — | Dummy test credentials only |
-| Upload 10 KB Mock File | _TBD_ | _TBD_ | Zero real PII |
-| Download & Byte-Count Verification | _TBD_ | — | Expected `10240` bytes |
+| LocalStack Health (`localhost:4566`) | **PASS** | — | `localstack/localstack:3.8` Community Docker container, \$0 AWS cost |
+| Create S3 Bucket (`five-nines-nstp-uploads`) | **PASS** | — | Dummy test credentials only (`AWS_ACCESS_KEY_ID=test`) |
+| Upload 10 KB Mock File | **PASS** | **1136** | `s3://five-nines-nstp-uploads/uploads/nstp-hatch8-demo-10kb.txt` (zero PII) |
+| Download & Byte-Count Verification | **PASS** | — | Verified exact `10240` bytes round-trip; visible in LocalStack Desktop |
 
 ---
 
