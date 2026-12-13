@@ -1,4 +1,5 @@
-import { createApp } from '../../src/app.js';
+// @ts-ignore — compiled by netlify.toml build command from src/app.ts
+import { createApp } from '../../dist/src/app.js';
 
 declare const Deno:
   | { env?: { get(key: string): string | undefined } }
@@ -27,3 +28,5 @@ export default async function handler(request: Request): Promise<Response> {
     APP_REGION: 'Global Edge',
   });
 }
+
+export const config = { path: '/*' };
