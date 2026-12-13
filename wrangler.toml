@@ -1,0 +1,9 @@
+name = "five-nines-nstp-portal"
+main = "adapters/worker.ts"
+compatibility_date = "2026-01-01"
+
+[vars]
+PLATFORM_NAME = "Cloudflare Workers"
+APP_VERSION = "v1.0"
+APP_RUNTIME = "Cloudflare Workers (V8 Isolate)"
+APP_REGION = "Global Edge"

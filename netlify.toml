@@ -1,0 +1,10 @@
+[build]
+  publish = "public"
+
+[build.environment]
+  PLATFORM_NAME = "Netlify Edge Functions"
+  APP_VERSION = "v1.0"
+
+[[edge_functions]]
+  path = "/*"
+  function = "app"

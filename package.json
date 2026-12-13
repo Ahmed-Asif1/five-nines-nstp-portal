@@ -1,0 +1,27 @@
+{
+  "name": "five-nines-nstp-portal",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "NSTP Pulse — Lightweight NSTP Islamabad startup portal & multi-platform cloud benchmark app (Team Five Nines, CS117 NUST SEECS)",
+  "scripts": {
+    "dev": "tsx watch adapters/node.ts",
+    "start": "tsx adapters/node.ts",
+    "typecheck": "tsc --noEmit",
+    "smoke": "node scripts/smoke-test.mjs",
+    "db:bench": "node scripts/db-benchmark.mjs"
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.13.7",
+    "hono": "^4.7.4",
+    "tsx": "^4.19.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "pg": "^8.13.3",
+    "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
