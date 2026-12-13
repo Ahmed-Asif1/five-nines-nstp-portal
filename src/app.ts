@@ -81,9 +81,21 @@ function readProcessEnv(key: string): string | undefined {
 }
 
 function resolveRuntimeInfo(defaults: AppConfig, bindings?: Bindings) {
+  const autoPlatform =
+    readProcessEnv('VERCEL') || readProcessEnv('VERCEL_ENV')
+      ? 'Vercel Serverless'
+      : readProcessEnv('RAILWAY_ENVIRONMENT') || readProcessEnv('RAILWAY_PROJECT_ID')
+        ? 'Railway (Docker)'
+        : readProcessEnv('NETLIFY')
+          ? 'Netlify Edge Functions'
+          : readProcessEnv('CONTAINER_APP_NAME') || readProcessEnv('WEBSITE_SITE_NAME')
+            ? 'Microsoft Azure'
+            : undefined;
+
   const platform =
     bindings?.PLATFORM_NAME ||
     readProcessEnv('PLATFORM_NAME') ||
+    autoPlatform ||
     defaults.platform ||
     'Local Node.js';
 
@@ -99,7 +111,7 @@ function resolveRuntimeInfo(defaults: AppConfig, bindings?: Bindings) {
     defaults.runtime ||
     (typeof process !== 'undefined' && process.versions?.node
       ? `Node.js ${process.versions.node}`
-      : 'Edge / Web Standard');
+      : 'Edge Runtime');
 
   const region =
     bindings?.APP_REGION ||

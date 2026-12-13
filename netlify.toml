@@ -1,6 +1,7 @@
 [build]
   command = "npx tsc --module ESNext --target ES2022 --moduleResolution bundler --esModuleInterop --outDir dist --rootDir . src/app.ts src/ui.ts"
   publish = "public"
+  edge_functions = "netlify/edge-functions"
 
 [build.environment]
   PLATFORM_NAME = "Netlify Edge Functions"
@@ -8,7 +9,3 @@
 
 [functions]
   deno_import_map = "netlify/import_map.json"
-
-[[edge_functions]]
-  path = "/*"
-  function = "app"
